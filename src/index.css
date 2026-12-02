@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090D16;
+    color: #F1F5F9;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-led {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes led-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-led {
+  animation: led-pulse 1.1s ease-in-out infinite;
+}
+
+/* Hardware-composited neon spin (transform only) + twinkle (opacity only) */
+@keyframes neon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes neon-twinkle-fast {
+  0%, 100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  75% {
+    opacity: 0.9;
+  }
+}
+
+.animate-neon-spin {
+  will-change: transform;
+  animation: neon-spin 8.5s linear infinite;
+}
+
+.animate-neon-twinkle {
+  will-change: opacity;
+  animation: neon-twinkle-fast 0.75s ease-in-out infinite;
+}
+
+@keyframes win-border-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.12;
+  }
+}
+
+.animate-win-border-blink {
+  will-change: opacity;
+  animation: win-border-blink 0.44s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-neon-spin,
+  .animate-neon-twinkle,
+  .animate-win-border-blink,
+  .animate-led {
+    animation: none;
+  }
+}
